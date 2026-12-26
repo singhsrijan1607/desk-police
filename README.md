@@ -42,7 +42,12 @@ The buzzer is quiet when one thing is wrong and louder when both are. The baseli
 
 ## Mounts
 
-I went through 4+ versions of the 3D-printed mounts that hold the electronics.
+I went through 4+ versions of the 3D-printed mounts that hold the electronics. The final STEP files are in `cad/`:
+
+- `imu-housing.step`
+- `esp32-mount.step`
+- `distance-sensor-mount.step`
+- `oled-screen-mount.step`
 
 ![The four mounts in CAD](images/cad-mounts.jpg)
 
@@ -74,10 +79,8 @@ Session graphs are saved to a `PostureGraphs` folder on your desktop. The distan
 | --- | --- |
 | `firmware/` | C++ code for the ESP32 |
 | `python/` | Live plotting script |
-| `cad/` | Files for the printed mounts |
+| `cad/` | STEP files for the printed mounts |
 | `images/` | Photos and screenshots |
-
-CAD files are being added.
 
 ## Author
 
