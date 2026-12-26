@@ -28,6 +28,8 @@ The buzzer is quiet when one thing is wrong and louder when both are. The baseli
 
 ![Live plots of tilt and eye distance](images/live-plot.png)
 
+The tilt zones are now under 10°, 10° to 23°, and over 23°. This screenshot was taken with earlier limits of 15° and 30°.
+
 ## Hardware
 
 - Adafruit Feather ESP32 V2, using its onboard NeoPixel as the status light

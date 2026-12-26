@@ -8,8 +8,8 @@ import os
 
 PORT = 'COM3'  # change this to your board's port
 BAUD = 115200
-GOOD_DEG = 15.0
-BAD_DEG = 30.0
+GOOD_DEG = 10.0  # matches the firmware
+BAD_DEG = 23.0   # matches the firmware
 LIVE_WINDOW_SEC = 60
 MIN_DISTANCE = 559
 SAVE_DIR = os.path.join(os.path.expanduser("~"), "Desktop", "PostureGraphs")
