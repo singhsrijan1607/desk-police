@@ -24,7 +24,7 @@ A wearable that tells you when you're slouching or sitting too close to your scr
 
 The buzzer is quiet when one thing is wrong and louder when both are. The baseline and mode are saved to flash, so they survive a restart.
 
-**Live plots.** The board sends readings over USB serial, and a Python script plots them as they come in.
+**Live plots.** The board sends readings over USB serial, and a Python script plots the last 60 seconds as they come in. When you close the window, it saves a graph of the whole session with your time in each zone and your longest bad streak.
 
 ![Live plots of tilt and eye distance](images/live-plot.png)
 
@@ -53,6 +53,14 @@ I went through 4+ versions of the 3D-printed mounts that hold the electronics.
 3. Upload it, then hold still in good posture for 3 seconds while the light is blue.
 4. Press A, B or C to pick a mode. For TV mode, send `t` in the Serial Monitor at 115200 baud first and enter the screen size.
 
+## Running the live plots
+
+1. Install the requirements: `pip install -r python/requirements.txt`
+2. Set `PORT` at the top of `python/posture_monitor.py` to your board's port (`COM3` by default).
+3. Close the Serial Monitor, then run `python python/posture_monitor.py`.
+
+Session graphs are saved to a `PostureGraphs` folder on your desktop. The distance zones are set for computer mode.
+
 ### Serial output
 
 | Line | Meaning |
@@ -69,7 +77,7 @@ I went through 4+ versions of the 3D-printed mounts that hold the electronics.
 | `cad/` | Files for the printed mounts |
 | `images/` | Photos and screenshots |
 
-The Python script and CAD files are being added.
+CAD files are being added.
 
 ## Author
 
