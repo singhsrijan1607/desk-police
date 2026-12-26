@@ -1,0 +1,15 @@
+# Private settings (Wi-Fi names, passwords, keys)
+secrets.h
+arduino_secrets.h
+.env
+
+# Build output
+.pio/
+build/
+__pycache__/
+*.pyc
+.venv/
+
+# System files
+.DS_Store
+Thumbs.db

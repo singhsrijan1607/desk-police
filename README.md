@@ -1,2 +1,76 @@
-# desk-police
-Wearable that warns you when you slouch or sit too close to your screen. ESP32, IMU, time-of-flight sensor, OLED, C++ and Python.
+# Desk Police
+
+A wearable that tells you when you're slouching or sitting too close to your screen.
+
+![The wearable, powered on](images/wearable.jpg)
+
+## How it works
+
+**Posture.** The IMU learns your good posture over 3 seconds, then measures how far you tilt from it. Past 10°, a timer starts:
+
+| Time past 10° | Light | Buzzer |
+| --- | --- | --- |
+| Under 2 s | Green | Off |
+| 2 to 3.6 s | Yellow | Off |
+| Over 3.6 s | Red | On |
+
+**Screen distance.** The distance sensor checks how far you are from the screen every half second. The OLED shows SAFE, WARNING! or TOO CLOSE. You pick a mode with the buttons:
+
+| Button | Mode | Minimum distance |
+| --- | --- | --- |
+| A | Phone | 355 mm |
+| B | Computer | 559 mm |
+| C | TV | 1.35 x the screen's diagonal |
+
+The buzzer is quiet when one thing is wrong and louder when both are. The baseline and mode are saved to flash, so they survive a restart.
+
+**Live plots.** The board sends readings over USB serial, and a Python script plots them as they come in.
+
+![Live plots of tilt and eye distance](images/live-plot.png)
+
+## Hardware
+
+- Adafruit Feather ESP32 V2, using its onboard NeoPixel as the status light
+- BNO085 IMU
+- VL53L0X time-of-flight distance sensor
+- SH1107 128x64 OLED FeatherWing (buttons A, B and C)
+- Buzzer
+- LiPo battery
+- 3D-printed mounts
+
+![Parts laid out on a table](images/parts.jpg)
+
+## Mounts
+
+I went through 4+ versions of the 3D-printed mounts that hold the electronics.
+
+![The four mounts in CAD](images/cad-mounts.jpg)
+
+## Running the firmware
+
+1. Open `firmware/desk_police/desk_police.ino` in the Arduino IDE with the ESP32 board package installed (version 3 or newer).
+2. Install these libraries: Adafruit VL53L0X, Adafruit GFX, Adafruit SH110X, Adafruit BNO08x and Adafruit NeoPixel.
+3. Upload it, then hold still in good posture for 3 seconds while the light is blue.
+4. Press A, B or C to pick a mode. For TV mode, send `t` in the Serial Monitor at 115200 baud first and enter the screen size.
+
+### Serial output
+
+| Line | Meaning |
+| --- | --- |
+| `P,<ms>,<degrees>` | Tilt from your baseline |
+| `D,<ms>,<mm>` | Distance to the screen |
+
+## What's in this repo
+
+| Folder | Contents |
+| --- | --- |
+| `firmware/` | C++ code for the ESP32 |
+| `python/` | Live plotting script |
+| `cad/` | Files for the printed mounts |
+| `images/` | Photos and screenshots |
+
+The Python script and CAD files are being added.
+
+## Author
+
+Srijan Singh, mechanical engineering at Columbia University. [LinkedIn](https://www.linkedin.com/in/srijan-singh-k)
